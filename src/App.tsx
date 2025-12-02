@@ -1,33 +1,52 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState,  } from 'react';
 import './App.css'
+import FormReactTS from './FormReactTS';
+import { Button } from '@mui/material';
+
+export interface SignUpFormState {
+  firstname: string;
+  lastname: string;
+  email: string;
+  password: string
+}
+
+// Tipamos todas las vistas permitidas
+type FormView = "basic" | "formik" | "formikYup";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [viewForm, setViewForm] = useState<FormView>("basic")
+
+
+// handler generico para cambiar la vista
+  const handleChangeView = (view: FormView) => {
+    setViewForm(view);
+  };
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+       <h1>Formulario Selector</h1>
+       <h2>form changed in dev branch</h2>
+
+      <ul
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 10,
+          listStyle: "none",
+          padding: 0,
+          border: "1px solid red",
+          cursor: "pointer"
+        }}
+      >
+        <li onClick={() => handleChangeView("basic")}>basic form</li>
+        <li onClick={() => handleChangeView("formik")}>formik form</li>
+        <li onClick={() => handleChangeView("formikYup")}>formik + yup form</li>
+      </ul>
+
+      {/* Render condicional */}
+      {viewForm === "basic" && <FormReactTS />}
+      {viewForm === "formik" && <Button>Formik Form</Button>}
+      {viewForm === "formikYup" && <Button>Formik + Yup Form</Button>}
     </>
   )
 }
